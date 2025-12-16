@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { GetGoldPrices, GoldPrice } from '@repo/core';
 
-export const useHomeController = () => {
+export const useHomeViewModel = () => {
   const [prices, setPrices] = useState<GoldPrice[]>([]);
 
   useEffect(() => {

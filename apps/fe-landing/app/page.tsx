@@ -1,9 +1,9 @@
 "use client";
 
-import { useHomeController } from "./hooks/useHomeController";
+import { useHomeViewModel } from "./useHomeViewModel";
 
 export default function Home() {
-  const { prices } = useHomeController();
+  const { prices } = useHomeViewModel();
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-gray-50 py-2">
@@ -40,6 +40,15 @@ export default function Home() {
               Learn about Next.js in an interactive course with quizzes!
             </p>
           </div>
+        </div>
+
+        <div className="mt-6 flex justify-center">
+            <a 
+              href="/pokemon"
+              className="px-6 py-3 bg-blue-600 text-white rounded-lg font-bold shadow-lg hover:bg-blue-700 transition"
+            >
+              View Pokémon List
+            </a>
         </div>
       </main>
     </div>
