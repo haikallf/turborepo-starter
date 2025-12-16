@@ -9,11 +9,6 @@ export const usePokemonListViewModel = () => {
     useEffect(() => {
         const fetchPokemon = async () => {
         try {
-            const config = new ApiConfiguration({
-                baseUrl: process.env.NEXT_PUBLIC_API_BASE_URL || '',
-                version: ApiVersion.V2,
-            });
-            console.log(`>>> ${process.env.NEXT_PUBLIC_API_BASE_URL}`);
             const useCase = new GetPokemonList();
             const result = await useCase.execute();
             setPokemonList(result);
