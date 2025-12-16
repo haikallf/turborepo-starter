@@ -1,31 +1,19 @@
-import { ApiConfiguration, ApiVersion, HttpMethod } from '../api-config';
+import { ApiUseCase } from '../base/ApiUseCase';
 import { Pokemon } from '../entities/Pokemon';
+import { HttpMethod } from '../api-config';
 
-export interface GetPokemonListUseCase {
-  execute(): Promise<Pokemon[]>;
+export class GetPokemonListRequest {
+  limit: number = 20;
+
+  constructor(init?: Partial<GetPokemonListRequest>) {
+    Object.assign(this, init);
+  }
 }
 
-export class GetPokemonList implements GetPokemonListUseCase {
-  private config: ApiConfiguration;
-
-  constructor() {
-    this.config = new ApiConfiguration({
-      version: ApiVersion.V2,
-      baseUrl: 'https://pokeapi.co/api',
-    });
-  }
-
+export class GetPokemonList extends ApiUseCase<void, Pokemon[]> {
   async execute(): Promise<Pokemon[]> {
-    const url = `${this.config.baseUrl}/${this.config.version}/pokemon?limit=20`;
-    const response = await fetch(url, {
-      method: HttpMethod.GET,
-    });
-
-    if (!response.ok) {
-      throw new Error(`Failed to fetch pokemon list: ${response.statusText}`);
-    }
-
-    const data = await response.json();
-    return data.results;
+    const params = new GetPokemonListRequest({ limit: 20 });
+    const response = await this.request<{ results: Pokemon[] }>('/pokemon', HttpMethod.GET, params);
+    return response.results;
   }
 }

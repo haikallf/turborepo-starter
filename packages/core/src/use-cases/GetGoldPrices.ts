@@ -1,10 +1,7 @@
+import { ApiUseCase } from "../base/ApiUseCase";
 import { GoldPrice } from "../entities/GoldPrice";
 
-export interface GetGoldPricesUseCase {
-  execute(): Promise<GoldPrice[]>;
-}
-
-export class GetGoldPrices implements GetGoldPricesUseCase {
+export class GetGoldPrices extends ApiUseCase<void, GoldPrice[]> {
   async execute(): Promise<GoldPrice[]> {
     // Mock implementation for now
     return [
